@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mac Purchase Verification Checklist</title>
+    <style>
+      :root {
+        --bg: #0b0f14;
+        --card: #111826;
+        --muted: #93a4b7;
+        --text: #e8eef6;
+        --accent: #3da9fc;
+        --ok: #22c55e;
+        --warn: #f59e0b;
+        --bad: #ef4444;
+        --ring: 0 0 0 3px rgba(61, 169, 252, 0.35);
+        --radius: 14px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial,
+          sans-serif;
+        color: var(--text);
+        background: radial-gradient(
+            1200px 600px at 20% -10%,
+            #122033 0%,
+            var(--bg) 45%
+          ),
+          radial-gradient(1000px 400px at 120% 10%, #16263b 0%, transparent 50%),
+          var(--bg);
+        line-height: 1.55;
+      }
+
+      .wrap {
+        max-width: 960px;
+        margin: 40px auto;
+        padding: 0 16px 48px;
+      }
+
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 20px;
+      }
+
+      h1 {
+        font-size: clamp(1.3rem, 3vw, 2rem);
+        margin: 0;
+        letter-spacing: 0.3px;
+      }
+
+      .meta {
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .card {
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.03),
+          rgba(255, 255, 255, 0.015)
+        );
+        border: 1px solid rgba(148, 163, 184, 0.15);
+        border-radius: var(--radius);
+        box-shadow: 0 10px 30px rgba(2, 6, 23, 0.5);
+        backdrop-filter: blur(8px);
+      }
+
+      .intro {
+        padding: 18px 18px 2px;
+        font-size: 0.98rem;
+        color: var(--muted);
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      @media (min-width: 800px) {
+        .grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      section.check {
+        padding: 16px 16px 6px;
+      }
+
+      section.check h2 {
+        font-size: 1.05rem;
+        margin: 0 0 8px;
+        color: var(--accent);
+      }
+
+      ul.todo {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 10px;
+      }
+
+      .item {
+        display: grid;
+        grid-template-columns: 28px 1fr auto;
+        align-items: start;
+        gap: 12px;
+        padding: 10px 12px;
+        border-radius: 12px;
+        background: rgba(148, 163, 184, 0.06);
+        border: 1px solid rgba(148, 163, 184, 0.12);
+      }
+
+      .item:hover {
+        box-shadow: var(--ring);
+        border-color: rgba(61, 169, 252, 0.45);
+      }
+
+      input[type="checkbox"] {
+        width: 20px;
+        height: 20px;
+        margin-top: 2px;
+        accent-color: var(--accent);
+        cursor: pointer;
+      }
+
+      .hint {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+      .badge {
+        font-size: 0.75rem;
+        padding: 4px 8px;
+        border-radius: 999px;
+      }
+      .ok {
+        background: rgba(34, 197, 94, 0.15);
+        color: #86efac;
+        border: 1px solid rgba(34, 197, 94, 0.35);
+      }
+      .warn {
+        background: rgba(245, 158, 11, 0.12);
+        color: #facc15;
+        border: 1px solid rgba(245, 158, 11, 0.35);
+      }
+      .bad {
+        background: rgba(239, 68, 68, 0.12);
+        color: #fda4af;
+        border: 1px solid rgba(239, 68, 68, 0.35);
+      }
+
+      .notes {
+        padding: 16px;
+        margin-top: 16px;
+      }
+
+      a {
+        color: #a5d8ff;
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+
+      footer {
+        color: var(--muted);
+        font-size: 0.85rem;
+        margin-top: 18px;
+        text-align: center;
+      }
+
+      /* Print-friendly */
+      @media print {
+        body {
+          background: white;
+          color: #111;
+        }
+        .card {
+          box-shadow: none;
+          background: white;
+          border-color: #ddd;
+        }
+        a {
+          color: #0b57d0;
+        }
+        .badge {
+          border-color: #999;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <h1>Mac Purchase Verification Checklist</h1>
+        <div class="meta">Use this in-store before paying • Works offline</div>
+      </header>
+
+      <div class="card intro">
+        <p>
+          <strong>Goal:</strong> Confirm the Mac is truly new, not
+          used/refurbished, and not iCloud‑locked. If the seller refuses any
+          step, treat it as a red flag.
+        </p>
+      </div>
+
+      <div class="grid" aria-label="Checklist grid">
+        <!-- 1. Box & Physical -->
+        <section class="card check" aria-labelledby="h-box">
+          <h2 id="h-box">1) Box & Physical Condition</h2>
+          <ul class="todo">
+            <li class="item">
+              <input type="checkbox" aria-label="Factory seal intact" />
+              <div>
+                <div><strong>Factory seal intact</strong></div>
+                <div class="hint">
+                  Tight plastic wrap with no re‑sealing marks.
+                </div>
+              </div>
+              <span class="badge warn">Red flag if missing</span>
+            </li>
+            <li class="item">
+              <input
+                type="checkbox"
+                aria-label="Serial on box matches system"
+              />
+              <div>
+                <div><strong>Serial on box matches system</strong></div>
+                <div class="hint">
+                  Will verify in System Report after power‑on.
+                </div>
+              </div>
+              <span class="badge ok">Must match</span>
+            </li>
+            <li class="item">
+              <input type="checkbox" aria-label="Accessories are new" />
+              <div>
+                <div><strong>Accessories look brand new</strong></div>
+                <div class="hint">
+                  Charger & cable not scuffed or repackaged.
+                </div>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <!-- 2. Activation & Warranty -->
+        <section class="card check" aria-labelledby="h-activation">
+          <h2 id="h-activation">2) Activation & Warranty Status</h2>
+          <ul class="todo">
+            <li class="item">
+              <input type="checkbox" aria-label="Power on in store" />
+              <div>
+                <div><strong>Power it on in store</strong></div>
+                <div class="hint">If the store refuses, walk away.</div>
+              </div>
+              <span class="badge bad">Refusal = Leave</span>
+            </li>
+            <li class="item">
+              <input
+                type="checkbox"
+                aria-label="Open About This Mac → System Report"
+              />
+              <div>
+                <div><strong>About This Mac → System Report</strong></div>
+                <div class="hint">
+                  Copy the <em>Serial Number</em> from System Report.
+                </div>
+              </div>
+            </li>
+            <li class="item">
+              <input type="checkbox" aria-label="Check Apple coverage site" />
+              <div>
+                <div><strong>Check warranty at Apple</strong></div>
+                <div class="hint">
+                  On your phone:
+                  <a
+                    href="https://checkcoverage.apple.com/"
+                    target="_blank"
+                    rel="noopener"
+                    >checkcoverage.apple.com</a
+                  >. <br />Expect “<em>Purchase date not validated</em>” for a
+                  never‑activated unit.
+                </div>
+              </div>
+              <span class="badge ok">Good sign</span>
+            </li>
+            <li class="item">
+              <input type="checkbox" aria-label="Mismatch or active warranty" />
+              <div>
+                <div><strong>If warranty shows active/expired</strong></div>
+                <div class="hint">It’s not brand new. Negotiate or leave.</div>
+              </div>
+              <span class="badge bad">Not new</span>
+            </li>
+          </ul>
+        </section>
+
+        <!-- 3. Setup Assistant -->
+        <section class="card check" aria-labelledby="h-setup">
+          <h2 id="h-setup">3) Setup Assistant Screen</h2>
+          <ul class="todo">
+            <li class="item">
+              <input type="checkbox" aria-label="Sees Setup Assistant" />
+              <div>
+                <div><strong>Boots to Setup Assistant</strong></div>
+                <div class="hint">
+                  Language selection screen on first boot = untouched.
+                </div>
+              </div>
+              <span class="badge ok">As expected</span>
+            </li>
+            <li class="item">
+              <input type="checkbox" aria-label="If boots to desktop" />
+              <div>
+                <div><strong>If it boots straight to desktop</strong></div>
+                <div class="hint">It was set up before. Ask why.</div>
+              </div>
+              <span class="badge warn">Ask questions</span>
+            </li>
+          </ul>
+        </section>
+
+        <!-- 4. iCloud & Activation Lock -->
+        <section class="card check" aria-labelledby="h-icloud">
+          <h2 id="h-icloud">4) iCloud & Activation Lock</h2>
+          <ul class="todo">
+            <li class="item">
+              <input type="checkbox" aria-label="Connect to Wi‑Fi" />
+              <div>
+                <div><strong>Connect to Wi‑Fi in store</strong></div>
+                <div class="hint">
+                  Proceed through Setup Assistant normally.
+                </div>
+              </div>
+            </li>
+            <li class="item">
+              <input type="checkbox" aria-label="Sign in with your Apple ID" />
+              <div>
+                <div>
+                  <strong>Sign in with <em>your</em> Apple ID</strong>
+                </div>
+                <div class="hint">
+                  If it asks for someone else’s Apple ID, it’s
+                  Activation‑Locked.
+                </div>
+              </div>
+              <span class="badge bad">Walk away</span>
+            </li>
+            <li class="item">
+              <input type="checkbox" aria-label="Sign out again" />
+              <div>
+                <div><strong>After setup, sign out</strong></div>
+                <div class="hint">
+                  Apple menu → System Settings → your name →
+                  <em>Sign Out</em> (prove it’s clean).
+                </div>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <!-- 5. Hardware Checks -->
+        <section class="card check" aria-labelledby="h-hw">
+          <h2 id="h-hw">5) Hardware Checks</h2>
+          <ul class="todo">
+            <li class="item">
+              <input type="checkbox" aria-label="Inspect externals" />
+              <div>
+                <div><strong>Inspect keyboard, screen, ports</strong></div>
+                <div class="hint">
+                  Look for wear, wobble, scratches, dust in ports.
+                </div>
+              </div>
+            </li>
+            <li class="item">
+              <input type="checkbox" aria-label="Battery cycle count" />
+              <div>
+                <div><strong>Check battery cycle count</strong></div>
+                <div class="hint">
+                  About This Mac → System Report → <em>Power</em>. New =
+                  typically <strong>0–2</strong> cycles.
+                </div>
+              </div>
+              <span class="badge warn">Higher = used</span>
+            </li>
+            <li class="item">
+              <input type="checkbox" aria-label="Serial number match" />
+              <div>
+                <div><strong>Serial match (box vs system)</strong></div>
+                <div class="hint">Mismatch suggests part swaps or refurb.</div>
+              </div>
+              <span class="badge bad">Mismatch = leave</span>
+            </li>
+          </ul>
+        </section>
+
+        <!-- 6. Red Flags -->
+        <section class="card check" aria-labelledby="h-flags">
+          <h2 id="h-flags">6) Immediate Red Flags</h2>
+          <ul class="todo">
+            <li class="item">
+              <input type="checkbox" aria-label="No factory seal" />
+              <div>
+                <div><strong>No factory seal on box</strong></div>
+                <div class="hint">Often indicates opened/returned stock.</div>
+              </div>
+              <span class="badge warn">Be cautious</span>
+            </li>
+            <li class="item">
+              <input type="checkbox" aria-label="Warranty already running" />
+              <div>
+                <div><strong>Warranty already started or expired</strong></div>
+                <div class="hint">
+                  Check on Apple’s site; genuine new shouldn’t be active.
+                </div>
+              </div>
+              <span class="badge bad">Not new</span>
+            </li>
+            <li class="item">
+              <input type="checkbox" aria-label="High battery cycles" />
+              <div>
+                <div><strong>High battery cycle count</strong></div>
+                <div class="hint">Suggests prior use or demo unit.</div>
+              </div>
+              <span class="badge bad">Likely used</span>
+            </li>
+            <li class="item">
+              <input type="checkbox" aria-label="Refusal to let you sign in" />
+              <div>
+                <div><strong>Refusal to let you sign in</strong></div>
+                <div class="hint">
+                  Could hide Activation Lock or region issues.
+                </div>
+              </div>
+              <span class="badge bad">Walk away</span>
+            </li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="card notes" aria-labelledby="h-notes">
+        <h2 id="h-notes" style="color: var(--accent); margin-top: 0">Notes</h2>
+        <ul>
+          <li>
+            <strong>“Not activated”</strong> should still show as
+            <em>Purchase date not validated</em> on Apple’s site until you set
+            it up.
+          </li>
+          <li>
+            If price is far below market, it may be <em>grey import</em>,
+            <em>refurb</em>, or <em>demo</em>. Insist on a receipt and IMEI/SN
+            on the invoice.
+          </li>
+          <li>
+            Prefer payments that provide buyer protection; avoid cash if
+            possible.
+          </li>
+        </ul>
+      </div>
+
+      <footer>
+        Made for quick checks in-store. Stay safe and enjoy your Mac!
+      </footer>
+    </div>
+  </body>
+</html>
